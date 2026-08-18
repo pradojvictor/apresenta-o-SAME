@@ -380,6 +380,53 @@
     .botao.forte { background: var(--destaque); border-color: var(--destaque); color: #111; }
     .botao.forte:hover { background: #fff; border-color: #fff; color: #111; }
 
+    /* ---------- QR de acesso à apresentação ---------- */
+
+    .qr {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.9rem, 3vw, 1.5rem);
+      flex-wrap: wrap;
+      margin-top: clamp(2rem, 5vw, 2.75rem);
+      padding-top: clamp(1.5rem, 4vw, 2rem);
+      border-top: 1px solid var(--linha);
+    }
+
+    /* Fundo claro é obrigatório: leitor de QR espera módulos escuros sobre claro.
+       O SVG já traz a zona de silêncio, por isso não há padding extra aqui. */
+    .qr img {
+      width: clamp(112px, 22vw, 148px);
+      height: auto;
+      background: #fff;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .qr-texto { min-width: 0; }
+
+    .qr-titulo {
+      margin: 0 0 0.3rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--tinta);
+    }
+
+    .qr-sub {
+      margin: 0 0 0.5rem;
+      font-size: 0.82rem;
+      color: var(--tinta-fraca);
+      max-width: 34ch;
+    }
+
+    .qr-link {
+      font-size: 0.78rem;
+      color: var(--destaque);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .qr-link:hover { text-decoration: underline; }
+
     /* ---------- rodapé ---------- */
 
     .rodape {
@@ -426,6 +473,21 @@
         Abrir a Lista de Medicamentos
       </a>
       <a class="botao" href="#indice">Ver as seções</a>
+    </div>
+
+    <div class="qr">
+      <img src="img/qr-apresentacao.svg"
+        alt="QR code para abrir esta apresentação em https://pradojvictor.github.io/apresenta-o-SAME/" width="148"
+        height="148" />
+      <div class="qr-texto">
+        <p class="qr-titulo">Acompanhe pelo seu celular</p>
+        <p class="qr-sub">
+          Aponte a câmera para o código e abra esta apresentação — dá para rolar no seu ritmo e
+          ampliar as telas do sistema.
+        </p>
+        <a class="qr-link" href="https://pradojvictor.github.io/apresenta-o-SAME/" target="_blank"
+          rel="noopener noreferrer">pradojvictor.github.io/apresenta-o-SAME</a>
+      </div>
     </div>
 
     <dl class="creditos">

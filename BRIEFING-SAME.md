@@ -11,7 +11,7 @@
 ```
 apresentacao/
 ├── index.html      ← arquivo único, sem build, sem JS
-├── img/            ← 34 imagens (.jpg)
+├── img/            ← 34 imagens (.jpg) + qr-apresentacao.svg
 └── BRIEFING-SAME.md
 ```
 
@@ -234,12 +234,33 @@ Decisões deliberadas, não preferências:
 
 ---
 
-## 6. Publicação
+## 6. Publicação e QR de acesso
 
-A pasta é independente e não entra em build.
+A pasta é independente e não entra em build. **Está publicada no GitHub Pages:**
 
-- **Vercel:** novo projeto, *Root Directory* = `apresentacao`, sem build command.
-- **GitHub Pages:** renomear para `docs/` e apontar Pages para `main /docs`.
+```
+https://pradojvictor.github.io/apresenta-o-SAME/
+```
+
+O slide 01 traz um **QR code** para a plateia abrir a apresentação no próprio celular.
+
+### Refazer o QR (se a URL mudar)
+
+O QR é um **SVG local** (`img/qr-apresentacao.svg`) — nunca um serviço externo de QR, que
+quebraria a regra de "nenhuma requisição externa" e falharia com internet ruim no auditório.
+
+```bash
+mkdir -p /tmp/qr && cd /tmp/qr && npm init -y && npm install qrcode jsqr pngjs
+# gerar em SVG, ECC 'M', margin 3 (a zona de silêncio é obrigatória p/ leitores)
+```
+
+Decisões: **ECC 'M'** (não Q/H) porque a redundância maior adensa o símbolo e atrapalha a
+leitura à distância numa projeção — o código na tela não sofre desgaste físico. Fundo
+**branco** sob os módulos escuros, mesmo no slide preto: leitor espera escuro-sobre-claro.
+
+**Sempre verificar decodificando**, e não só olhando: QR errado num slide só é descoberto
+quando alguém tenta escanear na plateia. Aqui foi verificado duas vezes — o arquivo gerado
+e, depois, o QR **já renderizado na página**, recortado da captura e decodificado com `jsqr`.
 
 ⚠️ Se um dia for servida sob o mesmo domínio do site principal, atenção: a CSP em
 `vercel.json` usa `style-src 'self'`, o que **bloquearia o `<style>` inline** desta
