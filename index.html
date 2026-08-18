@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>SAME — Automação do CAPS II Leste | Apresentação</title>
+  <meta name="description"
+    content="Apresentação dos projetos de automação do CAPS II Leste, Teresina - PI: Lista de Medicamentos e Sistema SAME." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="SAME — Automação do CAPS II Leste" />
+  <meta property="og:description"
+    content="Apresentação dos projetos de automação do CAPS II Leste: Lista de Medicamentos e Sistema SAME." />
+
+  <style>
+    /* ------------------------------------------------------------------
+       Apresentação estática. Sem JavaScript, sem animações, sem requisição
+       externa: abre igual em notebook, tablet e celular, e funciona mesmo
+       offline depois de carregada.
+       ------------------------------------------------------------------ */
+
+    :root {
+      --fundo: #0a0a0a;
+      --tinta: #e9e9e9;
+      --tinta-fraca: #9a9a9a;
+      --display: #d6d6d6;
+      --linha: #262626;
+      --destaque: #eb8325;
+
+      --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+
+      --largura: 1180px;
+      --respiro: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--tinta);
+      font-family: var(--fonte);
+      font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.05rem);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: var(--tinta); }
+    a:hover { color: var(--destaque); }
+    a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; }
+
+    /* ---------- barra fixa de navegação ---------- */
+
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem var(--respiro);
+      background: rgba(10, 10, 10, 0.92);
+      border-bottom: 1px solid var(--linha);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .barra strong { font-weight: 700; }
+    .barra a { color: var(--tinta-fraca); text-decoration: none; }
+    .barra a:hover { color: var(--destaque); }
+
+    /* ---------- estrutura do slide ---------- */
+
+    .slide {
+      max-width: var(--largura);
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 6rem) var(--respiro);
+      border-bottom: 1px solid var(--linha);
+      scroll-margin-top: 3.5rem;
+    }
+
+    .slide:last-of-type { border-bottom: none; }
+
+    .etiqueta {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: clamp(1rem, 3vw, 2rem);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tinta-fraca);
+    }
+
+    .etiqueta .num {
+      font-variant-numeric: tabular-nums;
+      color: var(--destaque);
+      font-weight: 700;
+    }
+
+    /* Tipografia display: caixa alta, peso máximo e entrelinha curta,
+       reproduzindo o cartaz do PDF sem depender de fonte externa. */
+    .display {
+      margin: 0 0 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.92;
+      color: var(--display);
+      font-size: clamp(2.2rem, 7.5vw, 4.2rem);
+      /* Palavras longas como MEDICAMENTOS não podem estourar a coluna. */
+      overflow-wrap: break-word;
+    }
+
+    .display.menor { font-size: clamp(1.9rem, 6vw, 3.3rem); }
+
+    /* O título vive dentro de uma coluna, não da viewport inteira: medir pela
+       largura do container evita que ele vaze quando a coluna é estreita. */
+    .colunas > :not(.midia) { container-type: inline-size; }
+
+    @supports (container-type: inline-size) {
+      /* 12cqw: medido para a palavra mais longa ("MEDICAMENTOS") caber na
+         coluna sem quebrar. Em 13cqw ela estourava por poucos pixels. */
+      .colunas > :not(.midia) .display { font-size: clamp(2.2rem, 12cqw, 4.6rem); }
+      .colunas > :not(.midia) .display.menor { font-size: clamp(1.9rem, 10cqw, 3.4rem); }
+    }
+
+    .resumo {
+      max-width: 62ch;
+      color: var(--tinta);
+      margin: 0 0 1.5rem;
+    }
+
+    /* ---------- grade imagem + texto ---------- */
+
+    .colunas {
+      display: grid;
+      gap: clamp(1.75rem, 5vw, 3.5rem);
+      align-items: center;
+    }
+
+    /* No empilhado (celular/tablet retrato) o texto vem primeiro: quem está
+       acompanhando precisa ver de qual seção se trata antes da imagem. */
+    .colunas > .midia { order: 2; }
+
+    @media (min-width: 860px) {
+      .colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+      .colunas > .midia { order: 0; }
+      .colunas.inverte > .midia { order: 2; }
+      .colunas.larga { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+      /* Invertido, a imagem cai na 2ª célula: a coluna larga precisa trocar de
+         lado junto, senão a captura de tela encolhe e o texto miúdo some. */
+      .colunas.larga.inverte { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+    }
+
+    .midia {
+      display: flex;
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .midia img { border-radius: 6px; }
+
+    /* Telas de celular: largura contida para não dominarem o slide. */
+    .midia.telefones img { width: min(48%, 190px); }
+    /* Quatro telas viram grade 2×2 — em fila única cada uma ficaria ilegível. */
+    .midia.telefones.quatro { flex-wrap: wrap; }
+    .midia.telefones.quatro img { width: min(46%, 175px); }
+    .midia.telefone-unico img { width: min(72%, 250px); }
+    .midia.desktop img { width: 100%; border-radius: 8px; }
+
+    /* Duas capturas de desktop no mesmo slide: empilhadas, não lado a lado —
+       em coluna, meia largura deixaria o texto da tela ilegível. */
+    .midia.desktop.empilhada { flex-direction: column; }
+
+    /* ---------- blocos de tópicos ---------- */
+
+    .topicos { margin: 0; padding: 0; list-style: none; }
+
+    .topicos li + li {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--linha);
+    }
+
+    .topicos h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .topicos p { margin: 0; color: var(--tinta-fraca); }
+
+    /* ---------- lista de seções em caixa alta ---------- */
+
+    .indice { margin: 0; padding: 0; list-style: none; }
+
+    .indice li + li { margin-top: 0.35rem; }
+
+    .indice a {
+      display: block;
+      padding: 0.3rem 0;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      font-size: clamp(1.15rem, 3.6vw, 1.9rem);
+      text-decoration: none;
+      color: var(--display);
+    }
+
+    .indice a::before {
+      content: "— ";
+      color: var(--destaque);
+    }
+
+    .modulos {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      columns: 2;
+      column-gap: 1.5rem;
+    }
+
+    .modulos li {
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+      line-height: 1.35;
+      color: var(--display);
+      break-inside: avoid;
+    }
+
+    .modulos li::before { content: "— "; color: var(--destaque); }
+
+    .aviso {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--destaque);
+      border-radius: 999px;
+      color: var(--destaque);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Variantes do selo: distinguem o que já roda do que ainda está em adoção.
+       Cor sozinha não basta — o texto de cada selo já diz o estado. */
+    .aviso.ok      { border-color: #5ea662; color: #8fd694; }
+    .aviso.adocao  { border-color: #b98b3a; color: #e0b063; }
+    .aviso + .aviso { margin-left: 0.5rem; }
+
+    /* ---------- números do sistema ---------- */
+
+    .numeros {
+      display: grid;
+      /* 6rem: estreito o bastante para os quatro indicadores caberem numa linha
+         só na coluna do slide; abaixo disso eles quebram em duas, sem estourar. */
+      grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+      gap: 1.25rem 1rem;
+      margin: 0 0 1.75rem;
+    }
+
+    .numeros div { border-top: 1px solid var(--linha); padding-top: 0.6rem; }
+
+    .numeros dt {
+      font-weight: 900;
+      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      line-height: 1;
+      color: var(--destaque);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .numeros dd {
+      margin: 0.3rem 0 0;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--tinta-fraca);
+    }
+
+    /* ---------- índice curto da seção (dentro de um slide) ---------- */
+
+    .trilha {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      columns: 2;
+      column-gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .trilha li { break-inside: avoid; line-height: 1.5; }
+    .trilha a { color: var(--tinta-fraca); text-decoration: none; }
+    .trilha a:hover { color: var(--destaque); }
+    .trilha a::before { content: "— "; color: var(--destaque); }
+
+    /* ---------- capa e encerramento ---------- */
+
+    .capa { text-align: left; }
+
+    .capa .marca {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.85;
+      color: var(--display);
+      font-size: clamp(3.5rem, 22vw, 12rem);
+      margin: 0 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    /* "Obrigado." tem quase o dobro de caracteres de "Same." e, no mesmo
+       tamanho, estourava a largura no celular. */
+    .capa .marca.longa { font-size: clamp(2.6rem, 13vw, 8rem); }
+
+    .capa .marca span { color: var(--destaque); }
+
+    .creditos {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: clamp(2rem, 6vw, 4rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--linha);
+      font-size: 0.85rem;
+      color: var(--tinta-fraca);
+    }
+
+    @media (min-width: 700px) {
+      .creditos { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .creditos dt {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6c6c6c;
+      margin-bottom: 0.3rem;
+    }
+
+    .creditos dd { margin: 0 0 0.4rem; }
+    .creditos a { text-decoration: none; }
+    .creditos a:hover { text-decoration: underline; }
+
+    /* ---------- botão de link para o projeto ---------- */
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .botao {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--linha);
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .botao:hover { border-color: var(--destaque); color: var(--destaque); }
+
+    .botao.forte { background: var(--destaque); border-color: var(--destaque); color: #111; }
+    .botao.forte:hover { background: #fff; border-color: #fff; color: #111; }
+
+    /* ---------- rodapé ---------- */
+
+    .rodape {
+      max-width: var(--largura);
+      margin: 0 auto;
+      padding: 2.5rem var(--respiro) 4rem;
+      color: #6c6c6c;
+      font-size: 0.78rem;
+    }
+
+    .rodape a { color: #6c6c6c; }
+
+    /* ---------- impressão ---------- */
+
+    @media print {
+      :root { --fundo: #fff; --tinta: #000; --display: #000; --tinta-fraca: #333; --linha: #ccc; }
+      body { background: #fff; color: #000; }
+      .barra { display: none; }
+      .slide { break-after: page; border-bottom: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="barra">
+    <strong>SAME · CAPS II Leste</strong>
+    <a href="#indice">Seções</a>
+  </nav>
+
+  <!-- ============ 1. CAPA ============ -->
+  <section class="slide capa" id="capa">
+    <p class="etiqueta"><span class="num">01</span> Apresentação · 15 de maio de 2026</p>
+
+    <h1 class="marca">Same<span>.</span></h1>
+
+    <p class="resumo">
+      Projeto destinado à automação do CAPS II LESTE, com a finalidade de agilizar e cobrir
+      algumas dificuldades entre o atendimento e o paciente.
+    </p>
+
+    <div class="acoes">
+      <a class="botao forte" href="https://list-of-medicines.vercel.app/" target="_blank" rel="noopener noreferrer">
+        Abrir a Lista de Medicamentos
+      </a>
+      <a class="botao" href="#indice">Ver as seções</a>
+    </div>
+
+    <dl class="creditos">
+      <div>
+        <dt>Autor dos projetos</dt>
+        <dd>João Victor Prado de Lima</dd>
+        <dd><a href="mailto:joaovictorred@gmail.com">joaovictorred@gmail.com</a></dd>
+        <dd><a href="https://wa.me/5586994240220" target="_blank" rel="noopener noreferrer">(86) 99424-0220</a></dd>
+      </div>
+      <div>
+        <dt>CAPS II Leste</dt>
+        <dd><a href="mailto:caps2leste@hotmail.com">caps2leste@hotmail.com</a></dd>
+        <dd><a href="https://wa.me/5586994478042" target="_blank" rel="noopener noreferrer">(+55) 86 99447-8042</a></dd>
+      </div>
+      <div>
+        <dt>Endereço</dt>
+        <dd>
+          <a href="https://maps.app.goo.gl/cjafnH1e1vjeDspA9" target="_blank" rel="noopener noreferrer">
+            Rua Visconde da Parnaíba, 2435 — Horto<br />Teresina - PI, 64052-825
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ============ 2. ÍNDICE ============ -->
+  <section class="slide" id="indice">
+    <p class="etiqueta"><span class="num">02</span> Corpo do site</p>
+
+    <div class="colunas">
+      <div class="midia telefones">
+        <img src="img/p02_1.jpg" alt="Tela de abertura do site no celular, com o logo do CAPS II Leste" width="399"
+          height="789" loading="lazy" />
+        <img src="img/p02_2.jpg" alt="Lista de medicamentos aberta no celular" width="399" height="789"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display">Lista de<br />Medicamentos</h2>
+        <ul class="indice">
+          <li><a href="#intro">Intro</a></li>
+          <li><a href="#busca">Campo de busca</a></li>
+          <li><a href="#lista">Lista</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#informacoes">Informações CAPS II Leste</a></li>
+          <li><a href="#same">Sistema SAME</a></li>
+        </ul>
+        <p style="margin: 1.25rem 0 0; font-size: 0.85rem; color: var(--tinta-fraca)">
+          O Sistema SAME abre a segunda parte, com um slide por módulo — da portaria ao
+          prontuário eletrônico.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. INTRO ============ -->
+  <section class="slide" id="intro">
+    <p class="etiqueta"><span class="num">03</span> Lista de Medicamentos</p>
+
+    <div class="colunas">
+      <div class="midia telefone-unico">
+        <img src="img/p03_1.jpg" alt="Tela de introdução do site durante o carregamento" width="480" height="949"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display">Intro</h2>
+        <p class="resumo">
+          Aqui temos uma pequena introdução. Para o usuário, serve como uma abertura bonita e
+          agradável. Para a engenharia de software, ela serve para amenizar a carga no
+          carregamento dos dados vindos do servidor.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. CAMPO DE BUSCA ============ -->
+  <section class="slide" id="busca">
+    <p class="etiqueta"><span class="num">04</span> Lista de Medicamentos</p>
+
+    <div class="colunas inverte">
+      <div class="midia telefones">
+        <img src="img/p04_1.jpg" alt="Campo de busca do site em destaque" width="480" height="949" loading="lazy" />
+        <img src="img/p04_2.jpg" alt="Resultado da busca filtrando a lista em tempo real" width="480" height="949"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display">Campo<br />de busca</h2>
+        <p class="resumo">
+          Nele, o usuário faz a busca dos medicamentos ativos e inativos entregues pelo CAPS II
+          LESTE. A ideia de ser simples permitiu retirar o famoso botão de busca: agora o usuário
+          só precisa digitar e a lista se atualiza em tempo real, sem grandes mudanças no
+          desempenho em aparelhos modestos.
+        </p>
+        <p class="resumo">
+          Logo abaixo há um botão que, de forma clara, alterna entre mostrar todos os medicamentos
+          e apenas os ativos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. LISTA ============ -->
+  <section class="slide" id="lista">
+    <p class="etiqueta"><span class="num">05</span> Lista de Medicamentos</p>
+
+    <div class="colunas">
+      <div class="midia telefone-unico">
+        <img src="img/p05_1.jpg" alt="Lista de medicamentos com a data da última atualização no topo" width="480"
+          height="979" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Lista de<br />Medicamentos</h2>
+        <p class="resumo">
+          Aqui o usuário vê os medicamentos listados em ativos e todos os medicamentos disponíveis
+          no CAPS II LESTE.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Pesquisa automática</h3>
+            <p>
+              Como eliminamos o botão padrão de busca, a lista é atualizada em tempo real,
+              permitindo que o usuário tenha uma resposta rápida e intuitiva.
+            </p>
+          </li>
+          <li>
+            <h3>Mais informações</h3>
+            <p>
+              Ao clicar em cima do medicamento, uma aba abre com todas as informações do
+              medicamento, como dosagem, status e tipo.
+            </p>
+          </li>
+          <li>
+            <h3>Disponibilidade</h3>
+            <p>
+              No topo da lista, uma data com ÚLTIMA ATUALIZAÇÃO indica ao usuário quando os dados
+              daquela lista foram atualizados.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. FAQ ============ -->
+  <section class="slide" id="faq">
+    <p class="etiqueta"><span class="num">06</span> Lista de Medicamentos</p>
+
+    <div class="colunas inverte">
+      <div class="midia telefone-unico">
+        <img src="img/p06_1.jpg"
+          alt="Menu de FAQ aberto no site, com as abas Dúvidas, Como usar, Privacidade e cookies e Autor" width="480"
+          height="977" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display">FAQ</h2>
+        <p class="resumo">
+          Aqui o usuário tem acesso ao suporte e a informações: dúvidas, transparência sobre o
+          uso de dados, contato voltado especialmente para problemas do site e um mini tutorial
+          de como usar o site. As abas abrem uma por vez, para não sobrecarregar a tela.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Dúvidas</h3>
+            <p>
+              Ao clicar, o usuário tem acesso a uma lista de perguntas e respostas pré-selecionadas
+              com as dúvidas mais comuns encontradas nesse tipo de sistema.
+            </p>
+          </li>
+          <li>
+            <h3>Como usar</h3>
+            <p>
+              Ao clicar, o usuário tem acesso a um tutorial guiado, no qual o sistema o conduz por
+              cada ponto do site, junto com as suas informações detalhadas.
+            </p>
+          </li>
+          <li>
+            <h3>Privacidade e cookies</h3>
+            <p>
+              Responde, em linguagem simples, o que o site faz com os dados de quem consulta: não
+              usa cookies, não guarda nada no aparelho e não pede nome, CPF ou telefone. O que é
+              digitado na busca não sai do celular do usuário.
+            </p>
+          </li>
+          <li>
+            <h3>Autor</h3>
+            <p>
+              O usuário tem acesso ao e-mail direto do SAME, usado para reportar bugs ou problemas
+              encontrados no site.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. FAQ MENUS ============ -->
+  <section class="slide" id="faq-menus">
+    <p class="etiqueta"><span class="num">07</span> Lista de Medicamentos</p>
+
+    <div class="colunas">
+      <div class="midia telefones">
+        <img src="img/p07_1.jpg" alt="Aba Dúvidas expandida com perguntas e respostas" width="479" height="947"
+          loading="lazy" />
+        <img src="img/p07_2.jpg" alt="Aba Como usar com o botão do tutorial guiado" width="479" height="947"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">FAQ<br />Menus</h2>
+
+        <ul class="topicos">
+          <li>
+            <h3>Dúvidas</h3>
+            <p>
+              Ao clicar, o usuário tem acesso a uma lista de perguntas e respostas pré-selecionadas
+              com as dúvidas mais comuns encontradas nesse tipo de sistema.
+            </p>
+          </li>
+          <li>
+            <h3>Como usar</h3>
+            <p>
+              Ao clicar, o usuário tem acesso a um tutorial guiado, no qual o sistema o conduz por
+              cada ponto do site, junto com as suas informações detalhadas.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. INFORMAÇÕES CAPS ============ -->
+  <section class="slide" id="informacoes">
+    <p class="etiqueta"><span class="num">08</span> Lista de Medicamentos</p>
+
+    <div class="colunas inverte">
+      <div class="midia telefone-unico">
+        <img src="img/p08_1.jpg" alt="Rodapé do site com endereço, telefone, e-mail e link do mapa" width="480"
+          height="948" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Informações<br />CAPS II Leste</h2>
+        <p class="resumo">
+          Aqui o usuário tem todas as informações básicas sobre o CAPS II LESTE: localização,
+          contato e e-mail. Para facilitar a vida do usuário, foram adicionadas algumas mecânicas
+          de usabilidade.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Contato direto</h3>
+            <p>
+              Ao clicar no contato, o usuário é redirecionado para o WhatsApp ou e-mail do CAPS II
+              LESTE, junto com uma mensagem pré-escrita, para identificarmos de onde a mensagem foi
+              direcionada.
+            </p>
+          </li>
+          <li>
+            <h3>Localização</h3>
+            <p>
+              Ao clicar em localização, o usuário é redirecionado para o seu aplicativo padrão de
+              mapas, com o endereço do CAPS II LESTE.
+            </p>
+          </li>
+        </ul>
+
+        <div class="acoes">
+          <a class="botao" href="https://wa.me/5586994478042" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="botao" href="mailto:caps2leste@hotmail.com">E-mail</a>
+          <a class="botao" href="https://maps.app.goo.gl/cjafnH1e1vjeDspA9" target="_blank"
+            rel="noopener noreferrer">Localização</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. SISTEMA SAME — ABERTURA ============ -->
+  <section class="slide" id="same">
+    <p class="etiqueta"><span class="num">09</span> Segundo projeto</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-dashboard.jpg" alt="Menu principal do Sistema SAME, com os dezesseis módulos em cartões"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Sistema<br />SAME</h2>
+        <p class="resumo">
+          Se a Lista de Medicamentos olha para fora — para quem procura o CAPS —, o SAME olha
+          para dentro. É o sistema que a equipe usa no dia a dia: cadastro do usuário, triagem,
+          agenda, prontuário eletrônico e a produção que o serviço precisa prestar contas.
+        </p>
+        <p class="resumo">
+          Ele substitui o caminho antigo, feito de fichas em papel, cadernos de portaria e
+          planilhas separadas, por um cadastro único que todos os setores enxergam.
+        </p>
+
+        <dl class="numeros">
+          <div><dt>16</dt><dd>módulos construídos</dd></div>
+          <div><dt>4.304</dt><dd>cadastros migrados</dd></div>
+          <div><dt>6.406</dt><dd>triagens migradas</dd></div>
+          <div><dt>26</dt><dd>profissionais</dd></div>
+        </dl>
+
+        <p class="aviso adocao">Desenvolvimento concluído · em polimento</p>
+      </div>
+    </div>
+
+    <ul class="trilha" style="margin-top: 2.5rem">
+      <li><a href="#same-portaria">Portaria e Recepção</a></li>
+      <li><a href="#same-triagem">Triagem e Acolhimento</a></li>
+      <li><a href="#same-pront-triagem">Prontuário de Triagem</a></li>
+      <li><a href="#same-pacientes">Pacientes</a></li>
+      <li><a href="#same-prontuario">Prontuário Eletrônico</a></li>
+      <li><a href="#same-evolucao">Evolução e medicação</a></li>
+      <li><a href="#same-agenda">Agendamento</a></li>
+      <li><a href="#same-farmacia">Farmácia</a></li>
+      <li><a href="#same-producao">Produção e Relatórios</a></li>
+      <li><a href="#same-coletivos">Grupos e Reuniões</a></li>
+      <li><a href="#same-eventos">Eventos</a></li>
+      <li><a href="#same-admin">Administrativo e acessos</a></li>
+      <li><a href="#same-portal">Portal do Paciente</a></li>
+      <li><a href="#same-portal-abas">As quatro abas do portal</a></li>
+      <li><a href="#same-seguranca">Segurança e dados</a></li>
+      <li><a href="#same-estado">Estado atual</a></li>
+    </ul>
+  </section>
+
+  <!-- ============ 10. PORTARIA E RECEPÇÃO ============ -->
+  <section class="slide" id="same-portaria">
+    <p class="etiqueta"><span class="num">10</span> Sistema SAME</p>
+
+    <div class="colunas larga inverte">
+      <div class="midia desktop">
+        <img src="img/same-portaria.jpg" alt="Tela da Portaria do SAME com as entradas do dia e suas senhas"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Portaria<br />e Recepção</h2>
+        <p class="resumo">
+          É por aqui que o dia começa. Quem chega ao CAPS é registrado na portaria, recebe uma
+          senha e entra na fila do setor certo — consulta, triagem, farmácia, grupo ou evento.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Quem chegou, quando e para quê</h3>
+            <p>
+              Cada entrada guarda o motivo e o turno. No fim do mês, isso vira número: quantas
+              pessoas o serviço recebeu, de que tipo e em qual período — sem ninguém precisar
+              contar risco de caderno.
+            </p>
+          </li>
+          <li>
+            <h3>Ainda sem cadastro? Entra do mesmo jeito</h3>
+            <p>
+              Quem chega pela primeira vez é registrado pelo nome e pode ser vinculado ao
+              prontuário depois. A porta não trava por causa de cadastro.
+            </p>
+          </li>
+          <li>
+            <h3>Painel de chamada</h3>
+            <p>
+              A recepção chama pela tela e a senha aparece no painel da sala de espera. O sistema
+              marca quem já foi atendido e promove o próximo da fila automaticamente.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. TRIAGEM E ACOLHIMENTO ============ -->
+  <section class="slide" id="same-triagem">
+    <p class="etiqueta"><span class="num">11</span> Sistema SAME</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-evolucao-triagem.jpg"
+          alt="Tela de Evolução de Triagem, com as entradas do dia aguardando avaliação" width="1100" height="696"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Triagem e<br />Acolhimento</h2>
+        <p class="resumo">
+          A triagem é a porta de entrada do CAPS. É o momento em que se decide se aquela pessoa
+          é caso para o serviço, para o ambulatório ou para outro ponto da rede.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>A ficha inteira, do jeito que já era em papel</h3>
+            <p>
+              O sistema reproduz a Ficha de Acolhimento e Identificação completa: dados da pessoa,
+              motivo da procura, anamnese e assinatura. O que mudou é que ela deixa de sumir numa
+              gaveta e passa a ficar pesquisável.
+            </p>
+          </li>
+          <li>
+            <h3>Triagem, acolhimento ou retriagem</h3>
+            <p>
+              São situações diferentes e o sistema separa as três. Quem já tem prontuário e volta
+              faz retriagem; quem chega pela primeira vez faz triagem.
+            </p>
+          </li>
+          <li>
+            <h3>Registro que não se apaga</h3>
+            <p>
+              Depois de finalizado, o registro da triagem vira documento somente leitura. Corrigir
+              exige um pedido registrado — o histórico clínico não se reescreve sem rastro.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. PRONTUÁRIO DE TRIAGEM ============ -->
+  <section class="slide" id="same-pront-triagem">
+    <p class="etiqueta"><span class="num">12</span> Sistema SAME</p>
+
+    <div class="colunas larga inverte">
+      <div class="midia desktop">
+        <img src="img/same-pront-triagem.jpg"
+          alt="Aba Prontuário de Triagem, com a lista de pessoas atendidas ainda sem número de prontuário"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Prontuário<br />de Triagem</h2>
+        <p class="resumo">
+          Havia um vão entre a triagem e o prontuário: a pessoa que já foi atendida, mas ainda
+          não virou paciente do CAPS, não tinha onde ficar. Se voltasse três meses depois,
+          começava do zero.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Um lugar para quem ainda não tem número</h3>
+            <p>
+              Todas as triagens e acolhimentos da mesma pessoa ficam juntos, mesmo sem prontuário
+              aberto. Na próxima vez que ela aparecer, o histórico está lá.
+            </p>
+          </li>
+          <li>
+            <h3>A consulta acontece aqui dentro</h3>
+            <p>
+              O profissional atende e registra no próprio prontuário de triagem. Para salvar,
+              precisa escolher o desfecho: encaminhar, abrir prontuário ou marcar reavaliação.
+            </p>
+          </li>
+          <li>
+            <h3>Abrir prontuário é decisão da coordenação</h3>
+            <p>
+              Transformar um prontuário de triagem em prontuário numerado exige pedido do setor
+              SAME e autorização da coordenação, com o motivo registrado.
+            </p>
+          </li>
+        </ul>
+
+        <p class="aviso ok">Entregue recentemente</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 13. PACIENTES ============ -->
+  <section class="slide" id="same-pacientes">
+    <p class="etiqueta"><span class="num">13</span> Sistema SAME</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-pacientes.jpg" alt="Lista de pacientes do SAME com prontuário, nome, CPF e situação"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Pacientes</h2>
+        <p class="resumo">
+          O cadastro é a base de tudo o que vem depois: agenda, prontuário, grupo, farmácia.
+          Foram migrados <strong>4.304 usuários</strong> do sistema antigo, preservando o número
+          de prontuário que a equipe já conhecia.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Ficha completa, preenchida sem retrabalho</h3>
+            <p>
+              Identificação, endereço, contatos, responsável e CIDs. O endereço vem pelo CEP e,
+              quando o cadastro nasce de uma triagem, os dados da ficha já vêm preenchidos.
+            </p>
+          </li>
+          <li>
+            <h3>Técnico de referência distribuído com justiça</h3>
+            <p>
+              O sistema sugere o técnico com menos usuários sob cuidado, evitando que a
+              distribuição dependa de quem estava na sala naquele dia.
+            </p>
+          </li>
+          <li>
+            <h3>Quem parou de vir, o sistema avisa</h3>
+            <p>
+              Usuário sem nenhum registro há três meses e sem consulta marcada é inativado
+              automaticamente, com uma nota no prontuário e indicação de retriagem.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 14. PRONTUÁRIO ELETRÔNICO ============ -->
+  <section class="slide" id="same-prontuario">
+    <p class="etiqueta"><span class="num">14</span> Sistema SAME</p>
+
+    <div class="colunas larga inverte">
+      <div class="midia desktop empilhada">
+        <img src="img/same-prontuario.jpg"
+          alt="Lista do prontuário eletrônico, com número, quantidade de registros e último atendimento de cada paciente"
+          width="1100" height="696" loading="lazy" />
+        <img src="img/same-pront-paciente.jpg"
+          alt="Prontuário aberto de um paciente, com o formulário de evolução e o histórico de registros"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Prontuário<br />Eletrônico</h2>
+        <p class="resumo">
+          O registro clínico do atendimento: o que foi observado, o que foi prescrito e como o
+          usuário está evoluindo. É a parte mais sensível do sistema — e por isso a mais
+          controlada.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Evolução, medicação e documentos</h3>
+            <p>
+              Cada atendimento registra o texto da evolução, a situação do usuário, os
+              medicamentos prescritos e os documentos anexados. Dá para imprimir o prontuário
+              inteiro quando a rede pede.
+            </p>
+          </li>
+          <li>
+            <h3>Nem todo mundo abre qualquer prontuário</h3>
+            <p>
+              O acesso é liberado para quem tem vínculo com o usuário ou consulta marcada no dia.
+              Fora disso, é preciso pedir liberação, justificar, e a autorização vale
+              para <strong>um único uso</strong>.
+            </p>
+          </li>
+          <li>
+            <h3>Só evolui quem está no CAPS</h3>
+            <p>
+              O registro exige que o usuário tenha passado pela portaria naquele dia. Lançamento
+              retroativo é possível, mas fica marcado e com o motivo declarado.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 15. AGENDAMENTO ============ -->
+  <!-- ============ 15. EVOLUÇÃO E MEDICAÇÃO ============ -->
+  <section class="slide" id="same-evolucao">
+    <p class="etiqueta"><span class="num">15</span> Sistema SAME</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-pront-evolucao.jpg"
+          alt="Painel de evolução do paciente: gráfico da situação ao longo dos meses e tabela das medicações prescritas"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Evolução<br />e medicação</h2>
+        <p class="resumo">
+          Um prontuário com anos de registro vira um calhamaço difícil de ler. O botão de
+          evolução resume: mostra para onde o quadro do usuário está indo e o que ele vem
+          tomando, numa tela só.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>A linha do tempo do quadro</h3>
+            <p>
+              Cada atendimento registra a situação do usuário — de ruim a excelente. O gráfico
+              tira a média de cada mês e desenha a trajetória, indicando se há melhora ou piora.
+            </p>
+          </li>
+          <li>
+            <h3>O histórico da medicação</h3>
+            <p>
+              Todas as prescrições ficam listadas com data, dosagem, quantidade por dia e quem
+              prescreveu. Dá para ver que o remédio mudou, quando mudou e o que veio depois.
+            </p>
+          </li>
+          <li>
+            <h3>Faltas contam separado</h3>
+            <p>
+              Quem faltou não entra na média — falta não é piora clínica. Mas o total aparece no
+              resumo, porque abandono de tratamento é sinal de alerta.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 16. AGENDAMENTO ============ -->
+  <section class="slide" id="same-agenda">
+    <p class="etiqueta"><span class="num">16</span> Sistema SAME</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-agenda.jpg" alt="Tela de agendamento do SAME com o calendário e as vagas do profissional"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Agendamento</h2>
+        <p class="resumo">
+          A agenda de cada profissional tem dias de atendimento e um número de vagas por turno,
+          separadas entre consulta normal, crise e triagem. O sistema respeita esse limite.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Agenda cheia é agenda cheia</h3>
+            <p>
+              Marcar além do limite, ou em dia que o profissional não atende, é bloqueado. O
+              encaixe continua existindo — mas como decisão consciente, registrada como
+              solicitação atípica.
+            </p>
+          </li>
+          <li>
+            <h3>Duas pessoas marcando ao mesmo tempo</h3>
+            <p>
+              Se duas telas tentam ocupar a última vaga no mesmo instante, o sistema garante que
+              só uma passa. Nunca há duas pessoas no mesmo lugar.
+            </p>
+          </li>
+          <li>
+            <h3>Primeira vez puxa da triagem</h3>
+            <p>
+              Ao marcar uma primeira consulta, a lista já traz quem passou pela triagem naquele
+              dia — sem redigitar nome e data de nascimento.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 16. FARMÁCIA ============ -->
+  <section class="slide" id="same-farmacia">
+    <p class="etiqueta"><span class="num">17</span> Sistema SAME</p>
+
+    <div class="colunas larga inverte">
+      <div class="midia desktop">
+        <img src="img/same-farmacia.jpg" alt="Tela da farmácia do SAME com o catálogo de medicamentos" width="1100"
+          height="666" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Farmácia</h2>
+        <p class="resumo">
+          Aqui os dois projetos se encontram. O catálogo que a farmácia mantém dentro do SAME é o
+          mesmo que alimenta a Lista de Medicamentos — aquele site que o paciente abre no celular.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Atualiza aqui, muda lá</h3>
+            <p>
+              Quando a farmácia marca um medicamento como em falta, a lista pública reflete a
+              mudança. Acabam os dois controles paralelos que viviam se desencontrando.
+            </p>
+          </li>
+          <li>
+            <h3>Uma fonte só</h3>
+            <p>
+              Quem atende no balcão e quem consulta em casa passam a olhar para a mesma
+              informação, atualizada na mesma hora.
+            </p>
+          </li>
+        </ul>
+
+        <div class="acoes">
+          <a class="botao" href="https://list-of-medicines.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Ver a lista pública
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 17. PRODUÇÃO E RELATÓRIOS ============ -->
+  <section class="slide" id="same-producao">
+    <p class="etiqueta"><span class="num">18</span> Sistema SAME</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-consolidado.jpg" alt="Consolidado de atividades do SAME, com a produção por profissional"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Produção e<br />Relatórios</h2>
+        <p class="resumo">
+          Todo serviço de saúde presta contas do que produziu. Antes isso era um trabalho de
+          garimpo no fim do mês; agora cada atendimento já nasce contabilizado.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>O crédito é automático</h3>
+            <p>
+              Consulta, grupo, evento, reunião e triagem lançam o código de atividade no
+              consolidado do profissional que atendeu, na hora do registro.
+            </p>
+          </li>
+          <li>
+            <h3>Correção com rastro</h3>
+            <p>
+              Errou o lançamento? A correção é pedida e aprovada por quem tem essa atribuição.
+              Ninguém edita produção sozinho.
+            </p>
+          </li>
+          <li>
+            <h3>Relatórios que a gestão pede</h3>
+            <p>
+              Produção por profissional, presenças e faltas, fluxo de entrada, destino dos
+              encaminhamentos e entradas pela portaria — por dia, mês ou ano.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 18. GRUPOS, EVENTOS E REUNIÕES ============ -->
+  <section class="slide" id="same-coletivos">
+    <p class="etiqueta"><span class="num">19</span> Sistema SAME</p>
+
+    <div class="colunas larga inverte">
+      <div class="midia desktop empilhada">
+        <img src="img/same-grupos.jpg"
+          alt="Lista de grupos terapêuticos, com dia da semana, horário e responsável de cada um" width="1100"
+          height="696" loading="lazy" />
+        <img src="img/same-reunioes.jpg"
+          alt="Lista de atas de reunião de equipe, com data, turno e situação de cada uma" width="1100" height="696"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Grupos<br />e Reuniões</h2>
+        <p class="resumo">
+          Boa parte do cuidado no CAPS não acontece no consultório: acontece em roda de conversa,
+          em oficina, em reunião de equipe. Essas atividades também precisavam existir no sistema.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Grupos terapêuticos</h3>
+            <p>
+              Cada grupo tem dia, horário, responsável e código próprio de atividade. Há um limite
+              de dois grupos por turno por profissional — o sistema segura o excesso.
+            </p>
+          </li>
+          <li>
+            <h3>Reuniões viram ATA</h3>
+            <p>
+              A ata é escrita no próprio sistema, com os membros presentes. Ao finalizar, ela
+              trava e credita a participação de cada um automaticamente.
+            </p>
+          </li>
+          <li>
+            <h3>Nada disso se perde</h3>
+            <p>
+              Antes essas atividades ficavam em caderno e não apareciam na produção do serviço.
+              Agora contam — que é como devem contar.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 20. EVENTOS ============ -->
+  <section class="slide" id="same-eventos">
+    <p class="etiqueta"><span class="num">20</span> Sistema SAME</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-eventos.jpg"
+          alt="Mural de eventos do CAPS, com os cartazes das próximas atividades" width="1100" height="696"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Eventos</h2>
+        <p class="resumo">
+          Setembro amarelo, oficina de horta, encontro de familiares, caminhada. O CAPS faz ação
+          aberta à comunidade, e essas atividades têm regra própria: nem todo participante é
+          paciente cadastrado.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Lista aberta</h3>
+            <p>
+              Em ação comunitária entra quem ainda não tem prontuário. A lista aceita participante
+              livre, que pode ser vinculado a um cadastro depois.
+            </p>
+          </li>
+          <li>
+            <h3>Cada profissional evolui o seu</h3>
+            <p>
+              Num evento com vários profissionais, cada um escreve o próprio registro e recebe o
+              próprio crédito — em vez de um só assinar por todos.
+            </p>
+          </li>
+          <li>
+            <h3>O cartaz também mora aqui</h3>
+            <p>
+              O mesmo evento que a equipe registra é o que aparece no mural de avisos e no portal
+              do paciente.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 19. ADMINISTRATIVO E ACESSOS ============ -->
+  <section class="slide" id="same-admin">
+    <p class="etiqueta"><span class="num">21</span> Sistema SAME</p>
+
+    <div class="colunas larga">
+      <div class="midia desktop">
+        <img src="img/same-admin.jpg" alt="Painel administrativo do SAME com o cadastro de profissionais"
+          width="1100" height="696" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Administrativo<br />e acessos</h2>
+        <p class="resumo">
+          Num serviço de saúde mental, quem vê o quê não é detalhe técnico — é proteção do
+          usuário. O SAME libera cada módulo por cargo, e não por pessoa.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>O cargo define o que se enxerga</h3>
+            <p>
+              A recepção vê portaria e agenda; o médico vê prontuário; a coordenação vê o
+              conjunto. Mudou a função, mudou o acesso — sem mexer em usuário por usuário.
+            </p>
+          </li>
+          <li>
+            <h3>Pedidos que precisam de aprovação</h3>
+            <p>
+              Acesso a prontuário, correção de produção, edição de registro de evento e abertura
+              de prontuário numerado passam pela coordenação, com motivo declarado.
+            </p>
+          </li>
+          <li>
+            <h3>Tudo o que se altera fica registrado</h3>
+            <p>
+              Cada alteração grava quem fez, quando e em qual tela. Se houver dúvida depois, há
+              como reconstruir o caminho.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 20. PORTAL DO PACIENTE ============ -->
+  <section class="slide" id="same-portal">
+    <p class="etiqueta"><span class="num">22</span> Sistema SAME</p>
+
+    <div class="colunas inverte">
+      <div class="midia telefone-unico">
+        <img src="img/same-portal.jpg" alt="Portal do Paciente aberto no celular, mostrando as próximas consultas"
+          width="480" height="893" loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Portal do<br />Paciente</h2>
+        <p class="resumo">
+          Um aplicativo separado, feito para o usuário e não para a equipe. É a parte do sistema
+          que sai do CAPS e vai para o bolso de quem é atendido.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Entra com o que ele já sabe</h3>
+            <p>
+              Número do prontuário e CPF. Sem criar conta, sem inventar senha, sem e-mail — nada
+              que dependa de o usuário lembrar de mais uma coisa.
+            </p>
+          </li>
+          <li>
+            <h3>Termo de uso no primeiro acesso</h3>
+            <p>
+              Antes de ver qualquer informação, ele lê e aceita o termo, em português claro, e o
+              aceite fica registrado.
+            </p>
+          </li>
+          <li>
+            <h3>Sessão curta, de propósito</h3>
+            <p>
+              O acesso expira em cinco minutos. Celular emprestado, celular esquecido no balcão —
+              a sessão não fica aberta.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 23. AS QUATRO ABAS DO PORTAL ============ -->
+  <section class="slide" id="same-portal-abas">
+    <p class="etiqueta"><span class="num">23</span> Sistema SAME</p>
+
+    <div class="colunas">
+      <div class="midia telefones quatro">
+        <img src="img/same-portal-agenda.jpg"
+          alt="Aba Agenda do portal, com as próximas consultas, o profissional e o turno" width="480" height="893"
+          loading="lazy" />
+        <img src="img/same-portal-historico.jpg"
+          alt="Aba Histórico do portal, com os atendimentos anteriores marcados como atendido ou falta" width="480"
+          height="893" loading="lazy" />
+        <img src="img/same-portal-medicamentos.jpg"
+          alt="Aba Remédios do portal, com as medicações prescritas e a disponibilidade na farmácia" width="480"
+          height="893" loading="lazy" />
+        <img src="img/same-portal-boletim.jpg"
+          alt="Aba Boletim do portal, com os cartazes dos próximos eventos do CAPS" width="480" height="893"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">As quatro abas</h2>
+        <p class="resumo">
+          Tudo o que o usuário precisa saber sobre o próprio tratamento cabe em quatro telas — e
+          nenhuma delas exige ligar para a recepção.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Agenda</h3>
+            <p>
+              As próximas consultas, com data, turno e o nome de quem vai atender. Fim do
+              telefonema para confirmar o dia.
+            </p>
+          </li>
+          <li>
+            <h3>Histórico</h3>
+            <p>
+              Os atendimentos anteriores, marcados como <strong>atendido</strong> ou
+              <strong>falta</strong>. O usuário enxerga a própria frequência.
+            </p>
+          </li>
+          <li>
+            <h3>Remédios</h3>
+            <p>
+              As medicações prescritas, com dosagem e quantidade por dia — e, ao lado de cada uma,
+              se ela <strong>está disponível na farmácia do CAPS</strong>. É a Lista de
+              Medicamentos aplicada ao caso dele.
+            </p>
+          </li>
+          <li>
+            <h3>Boletim</h3>
+            <p>
+              Os cartazes das próximas atividades: roda de conversa, oficina, caminhada. O mesmo
+              evento que a equipe cadastra aparece aqui.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 21. SEGURANÇA E DADOS ============ -->
+  <section class="slide" id="same-seguranca">
+    <p class="etiqueta"><span class="num">24</span> Sistema SAME</p>
+
+    <div class="colunas">
+      <div class="midia telefone-unico">
+        <img src="img/same-portal-termo.jpg"
+          alt="Termo de uso e privacidade exibido ao paciente no primeiro acesso ao portal" width="480" height="893"
+          loading="lazy" />
+      </div>
+
+      <div>
+        <h2 class="display menor">Segurança<br />e dados</h2>
+        <p class="resumo">
+          Prontuário de saúde mental é o tipo de informação mais sensível que a LGPD reconhece. O
+          cuidado com isso não foi acrescentado no fim: está na forma como o sistema foi
+          construído — e é dito ao paciente, em português, no primeiro acesso.
+        </p>
+
+        <ul class="topicos">
+          <li>
+            <h3>Acesso mínimo necessário</h3>
+            <p>
+              Ninguém abre um prontuário só porque está logado. É preciso vínculo com o usuário,
+              consulta do dia ou liberação aprovada — que vale uma vez só.
+            </p>
+          </li>
+          <li>
+            <h3>Senha que nem o sistema conhece</h3>
+            <p>
+              As senhas são guardadas cifradas, sem possibilidade de leitura. A sessão da equipe
+              expira, e tentativas repetidas de login são bloqueadas.
+            </p>
+          </li>
+          <li>
+            <h3>Registro de quem olhou e mexeu</h3>
+            <p>
+              Toda alteração fica registrada com autor e horário. Isso protege o usuário e também
+              o profissional.
+            </p>
+          </li>
+          <li>
+            <h3>Teste não contamina o real</h3>
+            <p>
+              Há um paciente fictício reservado para treinamento. Ele é excluído das contagens,
+              para não distorcer o relatório que vai para a gestão.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 22. ESTADO ATUAL ============ -->
+  <section class="slide" id="same-estado">
+    <p class="etiqueta"><span class="num">25</span> Sistema SAME</p>
+
+    <h2 class="display menor">Estado atual</h2>
+    <p class="resumo">
+      O sistema está com o desenvolvimento concluído: os dezesseis módulos funcionam de ponta a
+      ponta e a base do serviço já foi migrada. O que falta não é construir — é o acabamento e a
+      infraestrutura para colocar no ar.
+    </p>
+
+    <div class="colunas larga" style="margin-top: 2rem">
+      <div>
+        <ul class="topicos">
+          <li>
+            <h3>Construído e testado</h3>
+            <p>
+              Portaria, triagem, cadastro, agenda, prontuário eletrônico, farmácia, grupos,
+              eventos, reuniões, produção e o portal do paciente. Todos os fluxos foram
+              percorridos ponta a ponta em ambiente de teste.
+            </p>
+          </li>
+          <li>
+            <h3>Base já migrada</h3>
+            <p>
+              4.304 cadastros e 6.406 triagens vieram do sistema antigo, incluindo o período da
+              pandemia, preservando os números de prontuário já conhecidos pela equipe.
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <ul class="topicos">
+          <li>
+            <h3>O que falta para entrar em uso</h3>
+            <p>
+              Uma rodada de polimento — ajustes de interface e de texto que só aparecem no uso
+              real — e um domínio com hospedagem para o sistema ficar acessível ao serviço.
+            </p>
+          </li>
+          <li>
+            <h3>Depois disso, a implantação</h3>
+            <p>
+              Treinar a equipe e acompanhar a virada do papel para a tela. É a etapa mais
+              delicada, e ela começa quando o sistema estiver publicado.
+            </p>
+          </li>
+        </ul>
+
+        <p class="aviso adocao">Aguardando polimento e domínio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 23. ENCERRAMENTO ============ -->
+  <section class="slide capa" id="obrigado">
+    <p class="etiqueta"><span class="num">26</span> Encerramento</p>
+
+    <h2 class="marca longa">Obrigado<span>.</span></h2>
+
+    <p class="resumo">
+      Dois projetos com o mesmo propósito: tirar do papel o que trava o atendimento. Um voltado
+      para quem procura o CAPS, outro para quem trabalha nele.
+    </p>
+
+    <div class="acoes">
+      <a class="botao forte" href="https://list-of-medicines.vercel.app/" target="_blank" rel="noopener noreferrer">
+        Lista de Medicamentos
+      </a>
+      <a class="botao" href="https://github.com/pradojvictor/List-of-Medicines" target="_blank"
+        rel="noopener noreferrer">
+        Código no GitHub
+      </a>
+      <a class="botao" href="#capa">Voltar ao início</a>
+    </div>
+
+    <dl class="creditos">
+      <div>
+        <dt>Autor dos projetos</dt>
+        <dd>João Victor Prado de Lima</dd>
+        <dd><a href="mailto:joaovictorred@gmail.com">joaovictorred@gmail.com</a></dd>
+        <dd><a href="https://wa.me/5586994240220" target="_blank" rel="noopener noreferrer">(86) 99424-0220</a></dd>
+      </div>
+      <div>
+        <dt>CAPS II Leste</dt>
+        <dd><a href="mailto:caps2leste@hotmail.com">caps2leste@hotmail.com</a></dd>
+        <dd><a href="https://wa.me/5586994478042" target="_blank" rel="noopener noreferrer">(+55) 86 99447-8042</a></dd>
+      </div>
+      <div>
+        <dt>Endereço</dt>
+        <dd>
+          <a href="https://maps.app.goo.gl/cjafnH1e1vjeDspA9" target="_blank" rel="noopener noreferrer">
+            Rua Visconde da Parnaíba, 2435 — Horto<br />Teresina - PI, 64052-825
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer class="rodape">
+    <p>© 2026 CAPS II Leste — Equipe SAME · Teresina - PI</p>
+  </footer>
+
+</body>
+
+</html>
